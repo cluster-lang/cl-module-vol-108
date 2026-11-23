@@ -1,0 +1,13 @@
+// cl-swiftui-gauge-stage-3156: Test Suite
+import "../swg_3156.zk"
+
+fn test_run():
+    let gauge = create_swiftui_gauge_3156(50)
+    if gauge.max_val != 106: sys_exit(1)
+    let pct = swiftui_gauge_pct_3156(gauge.value, gauge.max_val)
+    let exp_pct = (50 * 100) / 106
+    if pct != exp_pct: sys_exit(1)
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-swiftui-gauge-stage-3156!")

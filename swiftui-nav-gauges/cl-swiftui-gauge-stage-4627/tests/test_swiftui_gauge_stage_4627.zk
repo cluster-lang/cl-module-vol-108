@@ -1,0 +1,13 @@
+// cl-swiftui-gauge-stage-4627: Test Suite
+import "../swg_4627.zk"
+
+fn test_run():
+    let gauge = create_swiftui_gauge_4627(50)
+    if gauge.max_val != 127: sys_exit(1)
+    let pct = swiftui_gauge_pct_4627(gauge.value, gauge.max_val)
+    let exp_pct = (50 * 100) / 127
+    if pct != exp_pct: sys_exit(1)
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-swiftui-gauge-stage-4627!")

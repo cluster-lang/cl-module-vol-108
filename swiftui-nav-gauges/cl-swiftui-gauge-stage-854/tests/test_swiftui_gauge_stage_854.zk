@@ -1,0 +1,13 @@
+// cl-swiftui-gauge-stage-854: Test Suite
+import "../swg_854.zk"
+
+fn test_run():
+    let gauge = create_swiftui_gauge_854(50)
+    if gauge.max_val != 104: sys_exit(1)
+    let pct = swiftui_gauge_pct_854(gauge.value, gauge.max_val)
+    let exp_pct = (50 * 100) / 104
+    if pct != exp_pct: sys_exit(1)
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-swiftui-gauge-stage-854!")
